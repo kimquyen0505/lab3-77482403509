@@ -1,4 +1,4 @@
-# Bộ nhân mul16 – Tran_Pham_Kim_Quyen, 77482403509 hihiiih
+# Bộ nhân mul16 – Tran_Pham_Kim_Quyen, 77482403509 repo bo nhan
 
 Repo `lab3-<MSSV>`: Lab 3, sau đó dùng tiếp cho các lab bộ nhân. Đặc tả: `doc/dac-ta.md`.
 
