@@ -65,6 +65,25 @@ module mul16 #(
         endcase
     end 
 
+    // Data path 
+    always_ff @(posedge clk) begin 
+        if( state == IDLE && req_valid) begin 
+            acc  <= '0;
+            mcand  <= {{W{1'b0}},a};
+            mplier  <=b;
+            cnt  <='0;
+        end else if (state == CALC) begin
+            if ( mplier[0] ) begin 
+               acc <= acc + mcand;
+            end 
+
+           mcand  <= mcand << 1;
+           mplier <= mplier >> 1;
+           cnt  <= cnt + 1'b1;
+        end
+    end
+            
+       
     assign req_ready  = 1'b0;
     assign resp_valid = 1'b0;
     assign p       = '0;
