@@ -31,7 +31,40 @@ module mul16 #(
     logic [W-1: 0]  mplier;      // so nhan dich phai
     logic [CW-1:0] cnt;         // bo dem chu ky
 
-    // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
+    // ---------- Bo dieu khien ----------
+    always_ff @(posedge clk) begin
+        if (rst) state <= IDLE;
+        else     
+            state <= state_next;
+    end
+    // logic chuyen trang thai
+    always_comb begin
+        state_next = state;               
+        case (state)
+            IDLE: begin
+                if (req_valid) begin
+                    state_next = CALC;
+                end
+           end
+
+           CALC: begin 
+                if (cnt == LAST[CW-1:0]) begin
+                    state_next = DONE;
+                end
+           end
+
+           DONE: begin
+               if (resp_ready) begin
+                   state_next = IDLE;
+               end
+           end
+
+           default: begin
+               state_next = IDLE;
+           end
+        endcase
+    end 
+
     assign req_ready  = 1'b0;
     assign resp_valid = 1'b0;
     assign p       = '0;
